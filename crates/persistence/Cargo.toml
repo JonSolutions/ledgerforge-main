@@ -1,0 +1,20 @@
+[package]
+name = "persistence"
+description = "LedgerForge SQLite connection management and versioned migrations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+configuration = { path = "../configuration", version = "=0.1.0" }
+domain = { path = "../domain", version = "=0.1.0" }
+rusqlite = { version = "0.40", default-features = false, features = ["bundled"] }
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"

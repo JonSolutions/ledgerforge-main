@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "project": "ledgerforge",
+  "items": [
+    {
+      "id": "LF-M00-001",
+      "milestone": "M00",
+      "title": "Bootstrap the Cargo workspace and crate boundaries",
+      "status": "complete",
+      "dependencies": [],
+      "acceptance": [
+        "A valid stable-Rust Cargo workspace exists",
+        "Crate boundaries match the documented product architecture",
+        "The project binary builds, runs, and has meaningful bootstrap tests",
+        "Formatting, check, Clippy, tests, and Git whitespace checks pass",
+        "No placeholder production implementation is added"
+      ]
+    },
+    {
+      "id": "LF-M00-002",
+      "milestone": "M00",
+      "title": "Add repository quality policy and verification configuration",
+      "status": "complete",
+      "dependencies": [
+        "LF-M00-001"
+      ],
+      "acceptance": [
+        "rustfmt configuration and a strict cargo-deny policy exist",
+        "Cargo.lock is committed and dependency sources are constrained",
+        "Fast and full verification scripts are documented and executable",
+        "Required checks fail on real verification errors"
+      ]
+    },
+    {
+      "id": "LF-M00-003",
+      "milestone": "M00",
+      "title": "Add continuous integration and a non-root Docker image",
+      "status": "complete",
+      "dependencies": [
+        "LF-M00-002"
+      ],
+      "acceptance": [
+        "GitHub Actions runs format, check, Clippy, tests, audit, and policy checks",
+        "The Docker image builds the project binary and runs as a non-root user",
+        "Required CI checks do not use continue-on-error or suppress failures",
+        "The full quality gate passes locally"
+      ]
+    },
+    {
+      "id": "LF-M00-004",
+      "milestone": "M00",
+      "title": "Document architecture, contribution, security, and development commands",
+      "status": "complete",
+      "dependencies": [
+        "LF-M00-003"
+      ],
+      "acceptance": [
+        "Document architecture, contribution, security, and development commands is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M01-001",
+      "milestone": "M01",
+      "title": "Implement validated identifiers and primary domain entities",
+      "status": "complete",
+      "dependencies": [
+        "LF-M00-004"
+      ],
+      "acceptance": [
+        "Implement validated identifiers and primary domain entities is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M01-002",
+      "milestone": "M01",
+      "title": "Implement domain definitions, options, and policy types",
+      "status": "complete",
+      "dependencies": [
+        "LF-M01-001"
+      ],
+      "acceptance": [
+        "Implement domain definitions, options, and policy types is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M01-003",
+      "milestone": "M01",
+      "title": "Implement validation rules and legal state transitions",
+      "status": "complete",
+      "dependencies": [
+        "LF-M01-002"
+      ],
+      "acceptance": [
+        "Implement validation rules and legal state transitions is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M01-004",
+      "milestone": "M01",
+      "title": "Complete serialization and domain invariant tests",
+      "status": "complete",
+      "dependencies": [
+        "LF-M01-003"
+      ],
+      "acceptance": [
+        "Complete serialization and domain invariant tests is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M02-001",
+      "milestone": "M02",
+      "title": "Implement the configuration model and built-in defaults",
+      "status": "complete",
+      "dependencies": [
+        "LF-M01-004"
+      ],
+      "acceptance": [
+        "Implement the configuration model and built-in defaults is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M02-002",
+      "milestone": "M02",
+      "title": "Add file, environment, and command-line precedence",
+      "status": "complete",
+      "dependencies": [
+        "LF-M02-001"
+      ],
+      "acceptance": [
+        "Add file, environment, and command-line precedence is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M02-003",
+      "milestone": "M02",
+      "title": "Validate cross-field constraints and redact sensitive values",
+      "status": "complete",
+      "dependencies": [
+        "LF-M02-002"
+      ],
+      "acceptance": [
+        "Validate cross-field constraints and redact sensitive values is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M02-004",
+      "milestone": "M02",
+      "title": "Complete configuration tests and reference documentation",
+      "status": "complete",
+      "dependencies": [
+        "LF-M02-003"
+      ],
+      "acceptance": [
+        "Complete configuration tests and reference documentation is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M03-001",
+      "milestone": "M03",
+      "title": "Add versioned SQLite migrations and connection management",
+      "status": "complete",
+      "dependencies": [
+        "LF-M02-004"
+      ],
+      "acceptance": [
+        "Add versioned SQLite migrations and connection management is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M03-002",
+      "milestone": "M03",
+      "title": "Implement repositories and transactional multi-record changes",
+      "status": "complete",
+      "dependencies": [
+        "LF-M03-001"
+      ],
+      "acceptance": [
+        "Implement repositories and transactional multi-record changes is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M03-003",
+      "milestone": "M03",
+      "title": "Persist history, events, and deterministic pagination",
+      "status": "complete",
+      "dependencies": [
+        "LF-M03-002"
+      ],
+      "acceptance": [
+        "Persist history, events, and deterministic pagination is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M03-004",
+      "milestone": "M03",
+      "title": "Implement atomic claims and concurrent storage tests",
+      "status": "complete",
+      "dependencies": [
+        "LF-M03-003"
+      ],
+      "acceptance": [
+        "Implement atomic claims and concurrent storage tests is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M04-001",
+      "milestone": "M04",
+      "title": "Implement deterministic engine initialization",
+      "status": "complete",
+      "dependencies": [
+        "LF-M03-004"
+      ],
+      "acceptance": [
+        "Implement deterministic engine initialization is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M04-002",
+      "milestone": "M04",
+      "title": "Implement dependency, priority, availability, and ordering rules",
+      "status": "complete",
+      "dependencies": [
+        "LF-M04-001"
+      ],
+      "acceptance": [
+        "Implement dependency, priority, availability, and ordering rules is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M04-003",
+      "milestone": "M04",
+      "title": "Implement retries, completion evaluation, and cancellation",
+      "status": "complete",
+      "dependencies": [
+        "LF-M04-002"
+      ],
+      "acceptance": [
+        "Implement retries, completion evaluation, and cancellation is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M04-004",
+      "milestone": "M04",
+      "title": "Implement recovery, expiry, and idempotency tests",
+      "status": "complete",
+      "dependencies": [
+        "LF-M04-003"
+      ],
+      "acceptance": [
+        "Implement recovery, expiry, and idempotency tests is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M05-001",
+      "milestone": "M05",
+      "title": "Define runtime contracts and the registered operation catalog",
+      "status": "complete",
+      "dependencies": [
+        "LF-M04-004"
+      ],
+      "acceptance": [
+        "Define runtime contracts and the registered operation catalog is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M05-002",
+      "milestone": "M05",
+      "title": "Implement safe built-in runtime operations",
+      "status": "complete",
+      "dependencies": [
+        "LF-M05-001"
+      ],
+      "acceptance": [
+        "Implement safe built-in runtime operations is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M05-003",
+      "milestone": "M05",
+      "title": "Implement registration, polling, concurrency, and heartbeats",
+      "status": "complete",
+      "dependencies": [
+        "LF-M05-002"
+      ],
+      "acceptance": [
+        "Implement registration, polling, concurrency, and heartbeats is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M05-004",
+      "milestone": "M05",
+      "title": "Implement timeouts, cancellation, and graceful shutdown",
+      "status": "complete",
+      "dependencies": [
+        "LF-M05-003"
+      ],
+      "acceptance": [
+        "Implement timeouts, cancellation, and graceful shutdown is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M06-001",
+      "milestone": "M06",
+      "title": "Implement primary resource services",
+      "status": "complete",
+      "dependencies": [
+        "LF-M05-004"
+      ],
+      "acceptance": [
+        "Implement primary resource services is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M06-002",
+      "milestone": "M06",
+      "title": "Implement lifecycle and mutation services",
+      "status": "complete",
+      "dependencies": [
+        "LF-M06-001"
+      ],
+      "acceptance": [
+        "Implement lifecycle and mutation services is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M06-003",
+      "milestone": "M06",
+      "title": "Implement history, event, and operational services",
+      "status": "complete",
+      "dependencies": [
+        "LF-M06-002"
+      ],
+      "acceptance": [
+        "Implement history, event, and operational services is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M06-004",
+      "milestone": "M06",
+      "title": "Implement typed service errors and bounded pagination",
+      "status": "complete",
+      "dependencies": [
+        "LF-M06-003"
+      ],
+      "acceptance": [
+        "Implement typed service errors and bounded pagination is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M07-001",
+      "milestone": "M07",
+      "title": "Build the HTTP server foundation and safe error envelope",
+      "status": "complete",
+      "dependencies": [
+        "LF-M06-004"
+      ],
+      "acceptance": [
+        "Build the HTTP server foundation and safe error envelope is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M07-002",
+      "milestone": "M07",
+      "title": "Implement primary resource endpoints",
+      "status": "complete",
+      "dependencies": [
+        "LF-M07-001"
+      ],
+      "acceptance": [
+        "Implement primary resource endpoints is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M07-003",
+      "milestone": "M07",
+      "title": "Implement lifecycle, operation, and history endpoints",
+      "status": "complete",
+      "dependencies": [
+        "LF-M07-002"
+      ],
+      "acceptance": [
+        "Implement lifecycle, operation, and history endpoints is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M07-004",
+      "milestone": "M07",
+      "title": "Implement health, readiness, metrics, limits, and API tests",
+      "status": "complete",
+      "dependencies": [
+        "LF-M07-003"
+      ],
+      "acceptance": [
+        "Implement health, readiness, metrics, limits, and API tests is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M08-001",
+      "milestone": "M08",
+      "title": "Build the CLI parser and administrative commands",
+      "status": "complete",
+      "dependencies": [
+        "LF-M07-004"
+      ],
+      "acceptance": [
+        "Build the CLI parser and administrative commands is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M08-002",
+      "milestone": "M08",
+      "title": "Implement primary resource CLI commands",
+      "status": "complete",
+      "dependencies": [
+        "LF-M08-001"
+      ],
+      "acceptance": [
+        "Implement primary resource CLI commands is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M08-003",
+      "milestone": "M08",
+      "title": "Implement lifecycle, operation, and history commands",
+      "status": "complete",
+      "dependencies": [
+        "LF-M08-002"
+      ],
+      "acceptance": [
+        "Implement lifecycle, operation, and history commands is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M08-004",
+      "milestone": "M08",
+      "title": "Complete output, standard-input, error, and exit-code tests",
+      "status": "complete",
+      "dependencies": [
+        "LF-M08-003"
+      ],
+      "acceptance": [
+        "Complete output, standard-input, error, and exit-code tests is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M09-001",
+      "milestone": "M09",
+      "title": "Verify successful execution and clean-restart persistence",
+      "status": "complete",
+      "dependencies": [
+        "LF-M08-004"
+      ],
+      "acceptance": [
+        "Verify successful execution and clean-restart persistence is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M09-002",
+      "milestone": "M09",
+      "title": "Verify permanent failure and retry-then-success behavior",
+      "status": "complete",
+      "dependencies": [
+        "LF-M09-001"
+      ],
+      "acceptance": [
+        "Verify permanent failure and retry-then-success behavior is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M09-003",
+      "milestone": "M09",
+      "title": "Verify cancellation and concurrent processor behavior",
+      "status": "complete",
+      "dependencies": [
+        "LF-M09-002"
+      ],
+      "acceptance": [
+        "Verify cancellation and concurrent processor behavior is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M09-004",
+      "milestone": "M09",
+      "title": "Verify duplicate-operation prevention and recovery invariants",
+      "status": "complete",
+      "dependencies": [
+        "LF-M09-003"
+      ],
+      "acceptance": [
+        "Verify duplicate-operation prevention and recovery invariants is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M10-001",
+      "milestone": "M10",
+      "title": "Complete tracing, metrics, redaction, and security limits",
+      "status": "complete",
+      "dependencies": [
+        "LF-M09-004"
+      ],
+      "acceptance": [
+        "Complete tracing, metrics, redaction, and security limits is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M10-002",
+      "milestone": "M10",
+      "title": "Complete documentation, diagrams, examples, and changelog",
+      "status": "complete",
+      "dependencies": [
+        "LF-M10-001"
+      ],
+      "acceptance": [
+        "Complete documentation, diagrams, examples, and changelog is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M10-003",
+      "milestone": "M10",
+      "title": "Complete coverage, auditing, CI, Docker, and release review",
+      "status": "complete",
+      "dependencies": [
+        "LF-M10-002"
+      ],
+      "acceptance": [
+        "Complete coverage, auditing, CI, Docker, and release review is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    },
+    {
+      "id": "LF-M10-004",
+      "milestone": "M10",
+      "title": "Complete protected acceptance and release readiness",
+      "status": "complete",
+      "dependencies": [
+        "LF-M10-003"
+      ],
+      "acceptance": [
+        "Complete protected acceptance and release readiness is implemented as complete observable behavior",
+        "Normal, boundary, invalid-input, and failure cases have deterministic tests",
+        "Typed errors, documented invariants, and configured limits are enforced",
+        "Relevant documentation is updated and the fast quality gate passes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(cargo init *)",
+      "Bash(cargo new *)",
+      "Bash(cargo add *)",
+      "Bash(cargo check *)",
+      "Bash(cargo test *)",
+      "Bash(cargo fmt *)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo build *)",
+      "Bash(cargo run *)",
+      "Bash(cargo doc *)",
+      "Bash(cargo metadata *)",
+      "Bash(cargo tree *)",
+      "Bash(cargo generate-lockfile *)",
+      "Bash(cargo nextest *)",
+      "Bash(cargo audit *)",
+      "Bash(cargo deny *)",
+      "Bash(cargo llvm-cov *)",
+
+      "Bash(rustc --version)",
+      "Bash(rustup show *)",
+
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git rev-parse *)",
+      "Bash(git ls-files *)",
+      "Bash(git branch --show-current)",
+      "Bash(git branch --list *)",
+      "Bash(git remote -v)",
+      "Bash(git remote get-url *)",
+
+      "Bash(rg *)",
+      "Bash(jq *)",
+
+      "Bash(./scripts/fast-gate.sh)",
+      "Bash(./scripts/full-gate.sh)",
+      "Bash(./scripts/verify-goal.sh)",
+
+      "Bash(docker build *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./config/credentials.json)",
+
+      "Edit(/.claude/settings.json)",
+      "Edit(/PROJECT_GOAL.md)",
+      "Edit(/.agent/MASTER_PROMPT.md)",
+      "Edit(/scripts/verify-goal.sh)",
+
+      "Bash(run_in_background:true)",
+
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git reset *)",
+      "Bash(git clean *)",
+      "Bash(git rebase *)",
+      "Bash(git merge *)",
+      "Bash(git cherry-pick *)",
+      "Bash(git restore *)",
+      "Bash(git checkout -- *)",
+      "Bash(git branch -d *)",
+      "Bash(git branch -D *)",
+
+      "Bash(gh *)",
+
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(sudo *)",
+      "Bash(rm -rf *)",
+
+      "Bash(docker system prune *)",
+      "Bash(docker volume rm *)",
+      "Bash(docker image rm *)",
+      "Bash(docker container rm *)"
+    ]
+  },
+  "env": {
+    "RUST_BACKTRACE": "1",
+    "CARGO_TERM_COLOR": "always"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "ledgerforge",
+  "milestones": [
+    {
+      "id": "M00",
+      "name": "Repository foundation",
+      "status": "complete"
+    },
+    {
+      "id": "M01",
+      "name": "Domain model",
+      "status": "complete"
+    },
+    {
+      "id": "M02",
+      "name": "Configuration",
+      "status": "complete"
+    },
+    {
+      "id": "M03",
+      "name": "SQLite persistence",
+      "status": "complete"
+    },
+    {
+      "id": "M04",
+      "name": "Core engine",
+      "status": "complete"
+    },
+    {
+      "id": "M05",
+      "name": "Runtime processing",
+      "status": "complete"
+    },
+    {
+      "id": "M06",
+      "name": "Service layer",
+      "status": "complete"
+    },
+    {
+      "id": "M07",
+      "name": "HTTP API",
+      "status": "complete"
+    },
+    {
+      "id": "M08",
+      "name": "Command-line interface",
+      "status": "complete"
+    },
+    {
+      "id": "M09",
+      "name": "End-to-end behavior",
+      "status": "complete"
+    },
+    {
+      "id": "M10",
+      "name": "Hardening and release readiness",
+      "status": "complete"
+    }
+  ]
+}

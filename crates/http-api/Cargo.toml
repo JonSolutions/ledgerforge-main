@@ -1,0 +1,30 @@
+[package]
+name = "http-api"
+description = "LedgerForge versioned HTTP API and safe public error contract"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+configuration = { path = "../configuration", version = "=0.1.0" }
+domain = { path = "../domain", version = "=0.1.0" }
+http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_urlencoded.workspace = true
+service = { path = "../service", version = "=0.1.0" }
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+persistence = { path = "../persistence", version = "=0.1.0" }
+tempfile = "3"
+tower.workspace = true
+tracing-subscriber.workspace = true

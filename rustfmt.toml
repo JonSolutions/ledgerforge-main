@@ -1,0 +1,4 @@
+# Pin the formatting edition to the workspace's Rust edition (2024) so
+# `cargo fmt` and the compiler agree on syntax and idiom expectations.
+edition = "2024"
+style_edition = "2024"

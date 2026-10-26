@@ -1,0 +1,27 @@
+[package]
+name = "ledgerforge"
+description = "LedgerForge binary: composition root for the double-entry accounting ledger service and CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ledgerforge"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+configuration = { path = "../configuration", version = "=0.1.0" }
+domain = { path = "../domain", version = "=0.1.0" }
+http-api = { path = "../http-api", version = "=0.1.0" }
+persistence = { path = "../persistence", version = "=0.1.0" }
+service = { path = "../service", version = "=0.1.0" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

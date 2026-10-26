@@ -1,0 +1,19 @@
+[package]
+name = "service"
+description = "LedgerForge typed application services over the domain and persistence layers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+domain = { path = "../domain", version = "=0.1.0" }
+persistence = { path = "../persistence", version = "=0.1.0" }
+thiserror = "2"
+
+[dev-dependencies]
+configuration = { path = "../configuration", version = "=0.1.0" }
+tempfile = "3"

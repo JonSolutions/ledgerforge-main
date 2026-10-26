@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "id": "ledgerforge",
+  "name": "LedgerForge",
+  "prefix": "LF",
+  "binary": "ledgerforge"
+}

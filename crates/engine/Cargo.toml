@@ -1,0 +1,20 @@
+[package]
+name = "engine"
+description = "LedgerForge deterministic core engine: initialization, ordering, retries, cancellation, recovery, and idempotency"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+domain = { path = "../domain", version = "=0.1.0" }
+persistence = { path = "../persistence", version = "=0.1.0" }
+thiserror = "2"
+
+[dev-dependencies]
+configuration = { path = "../configuration", version = "=0.1.0" }
+rusqlite = { version = "0.40", default-features = false, features = ["bundled"] }
+tempfile = "3"

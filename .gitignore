@@ -1,0 +1,32 @@
+# Rust build output
+/target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+/secrets/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Coverage and reports
+/coverage/
+*.profraw
+lcov.info
+
+# Agent runtime data
+.agent/logs/
+.agent/checkpoints/
+.agent/commit-message.txt
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+target/
+coverage/
+.agent/BLOCKED.json

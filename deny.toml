@@ -1,0 +1,75 @@
+# Strict dependency policy for LedgerForge, enforced by `cargo deny check`
+# (see scripts/full-gate.sh). Every section is set explicitly rather than
+# left at cargo-deny's defaults so the policy stays intentional as real
+# dependencies are added in later milestones.
+
+[graph]
+# No target-specific pruning: every dependency must satisfy this policy
+# regardless of which platform ultimately builds it.
+targets = []
+all-features = false
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+# https://embarkstudios.github.io/cargo-deny/checks/advisories/cfg.html
+[advisories]
+# No advisory is pre-approved; a real vulnerability must be fixed or
+# explicitly and individually ignored with a documented reason.
+ignore = []
+
+# https://embarkstudios.github.io/cargo-deny/checks/licenses/cfg.html
+[licenses]
+# Only common permissive licenses are pre-approved. Anything else fails
+# the check until it is reviewed and added here deliberately.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+    "MPL-2.0",
+]
+confidence-threshold = 0.8
+exceptions = []
+
+[licenses.private]
+# This workspace's own crates are unpublished (publish = false) and do not
+# need a declared license to satisfy the policy.
+ignore = true
+registries = []
+
+# https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow = []
+allow-workspace = true
+deny = []
+skip = [
+    { crate = "winnow@0.7.15", reason = "toml 0.9.12 depends directly on winnow 0.7 while its toml_parser dependency uses winnow 1.0; the versions cannot be unified until the upstream toml dependency graph converges" },
+    { crate = "syn@2.0.119", reason = "tracing-attributes 0.1.31 (a proc-macro dependency of tracing, used for structured request tracing) still depends on syn 2 while serde_derive/thiserror-impl/tokio-macros have moved to syn 3; the versions cannot be unified until tracing-attributes upgrades" },
+]
+skip-tree = []
+
+# https://embarkstudios.github.io/cargo-deny/checks/sources/cfg.html
+[sources]
+# Only the official crates.io index is a trusted dependency source; git
+# and unknown-registry dependencies are rejected outright.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []
